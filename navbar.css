@@ -1,14 +1,21 @@
+/* =====================================================
+   NAVBAR — TURF ARENA
+   Layout: [Logo] [Nav Links (desktop)] [Header Icons]
+   Header Icons = Hamburger + Bell + Profile
+   ===================================================== */
+
 .navbar {
     height: auto;
-    min-height: 80px;
+    min-height: 68px;
     background: var(--secondary);
     display: flex;
     align-items: center;
     position: sticky;
     top: 0;
     z-index: 1000;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-    padding: 10px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    padding: 8px 0;
+    overflow: visible;
 }
 
 .nav-container {
@@ -16,11 +23,14 @@
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    max-width: 1600px !important;
-    padding: 0 30px !important;
+    max-width: 1600px;
+    padding: 0 30px;
     margin: 0 auto;
+    gap: 10px;
+    overflow: visible;
 }
 
+/* ---- LOGO ---- */
 .logo {
     font-size: 1.4rem;
     font-weight: 800;
@@ -30,18 +40,20 @@
     align-items: center;
     gap: 8px;
     white-space: nowrap;
-    margin-right: auto;
-    padding-right: 30px;
+    flex-shrink: 0;
 }
 
+/* ---- NAV MENU (desktop links) ---- */
 .nav-menu {
     display: flex;
-    gap: 8px;
+    gap: 4px;
     align-items: center;
     list-style: none;
     flex-wrap: nowrap;
-    justify-content: flex-end;
+    justify-content: center;
     margin: 0;
+    padding: 0;
+    flex: 1;
 }
 
 .nav-link {
@@ -53,13 +65,13 @@
     display: flex;
     align-items: center;
     gap: 4px;
-    font-size: 0.85rem;
-    padding: 6px 12px;
+    font-size: 0.82rem;
+    padding: 6px 10px;
     border-radius: 50px;
 }
 
 .nav-link:hover {
-    background: rgba(44, 83, 100, 0.05);
+    background: rgba(44, 83, 100, 0.06);
     color: #2c5364;
 }
 
@@ -80,7 +92,7 @@
     color: white;
     font-size: 0.6rem;
     font-weight: 800;
-    padding: 2px 8px;
+    padding: 2px 7px;
     border-radius: 20px;
     margin-left: 2px;
     display: inline-flex;
@@ -88,9 +100,49 @@
     vertical-align: middle;
 }
 
+/* ---- HEADER ICONS GROUP ---- */
+/* Groups: Hamburger + Notification + Profile — always on the right */
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+/* ---- HAMBURGER MENU TOGGLE ---- */
+.menu-toggle {
+    display: none;
+    /* Hidden on desktop */
+    width: 38px;
+    height: 38px;
+    background: rgba(44, 83, 100, 0.06);
+    color: var(--accent);
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+    font-size: 1.1rem;
+    transition: background 0.2s, color 0.2s;
+    flex-shrink: 0;
+}
+
+.menu-toggle:hover {
+    background: rgba(44, 83, 100, 0.14);
+    color: var(--primary);
+}
+
+/* ---- PROFILE MENU WRAPPER ---- */
+.profile-menu {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ---- PROFILE ICON ---- */
 .profile-icon {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     background: var(--primary);
     color: white;
     border-radius: 50%;
@@ -99,23 +151,25 @@
     justify-content: center;
     cursor: pointer;
     position: relative;
+    flex-shrink: 0;
 }
 
+/* ---- PROFILE DROPDOWN ---- */
 .profile-dropdown {
     position: absolute;
-    top: 55px;
+    top: 50px;
     right: 0;
     background: white;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
     border-radius: 12px;
     width: 240px;
     display: none;
     overflow: hidden;
     border: 1px solid var(--border);
+    z-index: 1010;
 }
 
-.profile-dropdown::before,
-.notif-dropdown::before {
+.profile-dropdown::before {
     content: "";
     position: absolute;
     top: -20px;
@@ -149,73 +203,7 @@
     color: var(--primary);
 }
 
-.menu-toggle {
-    display: none !important;
-}
-
-.profile-menu {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-/* Dropdown Menu Styles */
-.nav-item-dropdown {
-    position: relative;
-}
-
-.dropdown-trigger-group {
-    display: flex;
-    align-items: center;
-    position: relative;
-}
-
-.dropdown-arrow {
-    font-size: 0.7rem;
-    margin-left: 5px;
-    color: var(--gray);
-    transition: transform 0.3s;
-}
-
-.nav-item-dropdown.show .dropdown-arrow {
-    transform: rotate(180deg);
-}
-
-.dropdown-menu {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    background: white;
-    min-width: 220px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    border-radius: 12px;
-    padding: 10px 0;
-    display: none;
-    z-index: 1001;
-    list-style: none;
-    margin-top: 10px;
-    border: 1px solid var(--border);
-}
-
-.nav-item-dropdown.show .dropdown-menu {
-    display: block;
-}
-
-.dropdown-item {
-    padding: 10px 20px;
-    display: block;
-    color: var(--accent);
-    text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 500;
-}
-
-.dropdown-item:hover {
-    background: var(--light-gray);
-    padding-left: 25px;
-}
-
-/* User Info Panel inside Profile Dropdown */
+/* ---- USER INFO ---- */
 .user-avatar-small {
     width: 60px;
     height: 60px;
@@ -241,19 +229,20 @@
     font-size: 0.85rem;
 }
 
-/* Universal Notification Bell */
+/* ---- NOTIFICATION BELL ---- */
 .universal-notif {
-    width: 40px;
-    height: 40px;
-    background: rgba(44, 83, 100, 0.05);
-    color: #2c5364;
+    width: 38px;
+    height: 38px;
+    background: rgba(44, 83, 100, 0.06);
+    color: var(--accent);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     position: relative;
-    transition: var(--transition);
+    transition: background 0.2s, color 0.2s;
+    flex-shrink: 0;
 }
 
 .universal-notif:hover {
@@ -265,32 +254,42 @@
     position: absolute;
     top: 2px;
     right: 2px;
-    width: 18px;
-    height: 18px;
+    width: 17px;
+    height: 17px;
     background: #ff4b2b;
     border-radius: 50%;
     border: 2px solid white;
     color: white;
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 800;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
+/* ---- NOTIFICATION DROPDOWN ---- */
 .notif-dropdown {
     position: absolute;
-    top: 55px;
+    top: 50px;
     right: 0;
     background: white;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
     border-radius: 12px;
     width: 320px;
     display: none;
     overflow: hidden;
     border: 1px solid var(--border);
     cursor: default;
-    z-index: 1000;
+    z-index: 1010;
+}
+
+.notif-dropdown::before {
+    content: "";
+    position: absolute;
+    top: -20px;
+    left: 0;
+    width: 100%;
+    height: 20px;
 }
 
 .universal-notif:hover .notif-dropdown,
@@ -319,7 +318,7 @@
     gap: 15px;
     border-bottom: 1px solid var(--border);
     cursor: pointer;
-    transition: var(--transition);
+    transition: background 0.2s;
 }
 
 .notif-item:hover {
@@ -372,7 +371,176 @@
     text-decoration: underline;
 }
 
-/* Authentication States */
+/* ---- DROPDOWN MENUS (nav links) ---- */
+.nav-item-dropdown {
+    position: relative;
+}
+
+.dropdown-trigger-group {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.dropdown-arrow {
+    font-size: 0.7rem;
+    margin-left: 4px;
+    color: var(--gray);
+    transition: transform 0.3s;
+}
+
+.nav-item-dropdown.show .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    background: white;
+    min-width: 220px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    padding: 10px 0;
+    display: none;
+    z-index: 1005;
+    list-style: none;
+    border: 1px solid var(--border);
+}
+
+.nav-item-dropdown.show .dropdown-menu {
+    display: block;
+}
+
+.dropdown-item {
+    padding: 10px 20px;
+    display: block;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: padding-left 0.2s, background 0.2s;
+}
+
+.dropdown-item:hover {
+    background: var(--light-gray);
+    padding-left: 25px;
+}
+
+/* =====================================================
+   MOBILE SLIDE-OUT MENU (max-width: 992px)
+   ===================================================== */
+@media (max-width: 992px) {
+
+    /* Show hamburger */
+    .menu-toggle {
+        display: flex;
+    }
+
+    /* Nav links become a slide-out panel */
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -280px;
+        width: 260px;
+        height: 100vh;
+        background: white;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        padding: 80px 0 30px 20px;
+        transition: right 0.3s ease;
+        box-shadow: -5px 0 20px rgba(0, 0, 0, 0.12);
+        z-index: 1001;
+        overflow-y: auto;
+        gap: 0;
+    }
+
+    .nav-menu.active {
+        right: 0;
+    }
+
+    .nav-link {
+        font-size: 1rem !important;
+        width: 100%;
+        display: block;
+        padding: 10px 12px;
+        margin: 2px 0;
+    }
+
+    /* Dropdowns inside mobile menu: inline */
+    .dropdown-menu {
+        position: relative !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        box-shadow: none !important;
+        display: none;
+        padding: 0 0 0 15px !important;
+        background: #f9f9f9 !important;
+        border-radius: 0 !important;
+        margin-top: 0 !important;
+        border: none !important;
+    }
+
+    .nav-item-dropdown.show .dropdown-menu {
+        display: block !important;
+    }
+
+    /* Header icons stay on the right, grouped */
+    .header-icons {
+        gap: 8px;
+    }
+
+    .nav-container {
+        padding: 0 16px !important;
+    }
+}
+
+/* =====================================================
+   SMALL MOBILE (max-width: 480px)
+   ===================================================== */
+@media (max-width: 480px) {
+    .navbar {
+        padding: 8px 0;
+    }
+
+    .nav-container {
+        padding: 0 12px !important;
+    }
+
+    .logo {
+        font-size: 1.1rem;
+    }
+
+    .profile-icon,
+    .universal-notif,
+    .menu-toggle {
+        width: 34px;
+        height: 34px;
+        font-size: 0.95rem;
+    }
+
+    .universal-badge {
+        width: 15px;
+        height: 15px;
+        font-size: 8px;
+    }
+
+    .header-icons {
+        gap: 6px;
+    }
+
+    /* Notification dropdown clamp to screen */
+    .notif-dropdown {
+        width: calc(100vw - 24px);
+        right: -12px;
+    }
+}
+
+/* =====================================================
+   AUTHENTICATION STATES
+   ===================================================== */
 html.auth-logged-in #loginItem {
     display: none !important;
 }

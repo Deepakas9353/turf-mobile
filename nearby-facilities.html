@@ -114,9 +114,16 @@
                 </li>
                 <li><a href="my-bookings.html" class="nav-link">My Bookings</a></li>
                 <li><a href="contact.html" class="nav-link">Contact</a></li>
-                <li id="loginItem"><a href="#" class="btn btn-primary" id="loginLink">Demo Login</a></li>
-                <li id="profileMenu" class="profile-menu" style="display: none;">
-                    <div class="profile-icon"><i class="fas fa-user"></i>
+            </ul>
+            <div class="header-icons">
+                <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+                <div class="universal-notif" id="universalBell" style="display: none;">
+                    <i class="fas fa-bell"></i>
+                    <div class="universal-badge" id="universalDot" style="display: none;"></div>
+                </div>
+                <div id="profileMenu" class="profile-menu" style="display: none;">
+                    <div class="profile-icon">
+                        <i class="fas fa-user"></i>
                         <div class="profile-dropdown">
                             <div class="user-info-header">
                                 <div class="user-avatar-small">JD</div>
@@ -138,13 +145,11 @@
                             </div>
                         </div>
                     </div>
-                    <div class="universal-notif" id="universalBell" style="display: none;">
-                        <i class="fas fa-bell"></i>
-                        <div class="universal-badge" id="universalDot" style="display: none;"></div>
-                    </div>
-                </li>
-            </ul>
-            <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+                </div>
+                <div id="loginItem">
+                    <a href="#" class="btn btn-primary" id="loginLink">Demo Login</a>
+                </div>
+            </div>
         </div>
     </nav>
 

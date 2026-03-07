@@ -63,16 +63,13 @@
                                 style="color: #f1c40f;"></i> Leaderboard</a>
                         <i class="fas fa-chevron-down dropdown-arrow"></i>
                     </div>
-                    <!-- Dropdown for Leaderboard -->
                     <div id="leaderboardDropdownMenu" class="dropdown-menu"
                         style="padding: 15px; width: 320px; max-height: 450px; overflow-y: auto; right: -50px; left: auto;">
                         <div
                             style="font-weight: 700; color: var(--accent); margin-bottom: 15px; text-align: center; border-bottom: 2px solid #eee; padding-bottom: 10px;">
                             <i class="fas fa-trophy" style="color: #f1c40f;"></i> Top Rankings
                         </div>
-                        <div id="headerLeaderboardList" style="display: flex; flex-direction: column; gap: 10px;">
-                            <!-- Leaderboard list will be injected here -->
-                        </div>
+                        <div id="headerLeaderboardList" style="display: flex; flex-direction: column; gap: 10px;"></div>
                         <div style="text-align: center; margin-top: 15px;">
                             <a href="leaderboard.html" class="btn btn-primary"
                                 style="padding: 5px 15px; font-size: 0.8rem; width: 100%;">View Full Leaderboard</a>
@@ -96,9 +93,17 @@
                 </li>
                 <li><a href="my-bookings.html" class="nav-link">My Bookings</a></li>
                 <li><a href="contact.html" class="nav-link">Contact</a></li>
-                <li id="loginItem"><a href="#" class="btn btn-primary" id="loginLink">Demo Login</a></li>
-                <li id="profileMenu" class="profile-menu" style="display: none;">
-                    <div class="profile-icon"><i class="fas fa-user"></i>
+            </ul>
+            <!-- Header Icons: Hamburger + Notification + Profile -->
+            <div class="header-icons">
+                <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+                <div class="universal-notif" id="universalBell" style="display: none;">
+                    <i class="fas fa-bell"></i>
+                    <div class="universal-badge" id="universalDot" style="display: none;"></div>
+                </div>
+                <div id="profileMenu" class="profile-menu" style="display: none;">
+                    <div class="profile-icon">
+                        <i class="fas fa-user"></i>
                         <div class="profile-dropdown">
                             <div class="user-info-header">
                                 <div class="user-avatar-small">JD</div>
@@ -120,13 +125,11 @@
                             </div>
                         </div>
                     </div>
-                    <div class="universal-notif" id="universalBell" style="display: none;">
-                        <i class="fas fa-bell"></i>
-                        <div class="universal-badge" id="universalDot" style="display: none;"></div>
-                    </div>
-                </li>
-            </ul>
-            <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+                </div>
+                <div id="loginItem">
+                    <a href="#" class="btn btn-primary" id="loginLink">Demo Login</a>
+                </div>
+            </div>
         </div>
     </nav>
 

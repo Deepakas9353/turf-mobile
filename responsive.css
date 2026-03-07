@@ -85,65 +85,7 @@
         padding: 40px 0;
     }
 
-    /* 2. Mobile Navigation Menu */
-    .menu-toggle {
-        display: block !important;
-        font-size: 1.5rem;
-        cursor: pointer;
-        color: var(--primary);
-        z-index: 1002;
-    }
-
-    /* The Navigation Menu itself */
-    .nav-menu {
-        position: fixed;
-        top: 0;
-        right: -100%;
-        width: 260px;
-        height: 100vh;
-        background: white;
-        flex-direction: column;
-        justify-content: flex-start;
-        align-items: flex-start;
-        padding-top: 80px;
-        padding-left: 20px;
-        transition: right 0.3s ease;
-        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
-        z-index: 1001;
-    }
-
-    .nav-menu.active {
-        right: 0;
-    }
-
-    .nav-link {
-        margin: 10px 0 !important;
-        font-size: 1.1rem !important;
-        width: 100%;
-        display: block;
-    }
-
-    /* Desktop profile icons kept in header */
-    #profileMenu {
-        display: flex !important;
-        position: fixed !important;
-        right: 70px !important;
-        /* Spacing for hamburger */
-        top: 20px !important;
-        z-index: 1002 !important;
-    }
-
-    #loginItem {
-        display: flex !important;
-        position: fixed !important;
-        right: 70px !important;
-        top: 20px !important;
-        z-index: 1002 !important;
-    }
-
-    .nav-container {
-        justify-content: space-between;
-    }
+    /* 2. Mobile Navigation — handled by navbar.css */
 
     /* Dropdowns in menu */
     .dropdown-menu {
